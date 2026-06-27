@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jayant Agro-Organics Ltd. — Team Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep: #1B3A2D;
+    --green-mid:  #2D5C42;
+    --green-soft: #4A8C64;
+    --gold:       #C49A3C;
+    --gold-light: #E8C97A;
+    --cream:      #F7F4EE;
+    --white:      #FFFFFF;
+    --text-main:  #1B1B1B;
+    --text-muted: #5A6272;
+    --border:     #DDD8CE;
+    --radius:     6px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-main);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--green-deep);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .logo-block { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 600; color: var(--green-deep);
+    flex-shrink: 0;
+  }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 500;
+    color: var(--white); letter-spacing: 0.01em; line-height: 1.2;
+  }
+  .logo-sub { font-size: 10px; color: var(--gold-light); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 1px; }
+  .header-right { display: flex; align-items: center; gap: 1.5rem; }
+  .header-date { font-size: 12px; color: var(--gold-light); letter-spacing: 0.04em; }
+  .user-chip {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 5px 12px 5px 6px;
+  }
+  .avatar {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--gold); display: flex; align-items: center;
+    justify-content: center; font-size: 11px; font-weight: 600;
+    color: var(--green-deep);
+  }
+  .user-name { font-size: 12px; color: var(--white); }
+
+  /* ── Layout ── */
+  .page { max-width: 1120px; margin: 0 auto; padding: 2rem 2rem 3rem; }
+
+  /* ── Ticker ── */
+  .ticker-wrap {
+    background: var(--green-mid);
+    border-radius: var(--radius);
+    padding: 10px 18px;
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+  .ticker-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold-light);
+    flex-shrink: 0;
+  }
+  .ticker-text { font-size: 13px; color: rgba(255,255,255,0.85); white-space: nowrap; animation: ticker 30s linear infinite; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* ── Stat cards ── */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+    border-top: 3px solid var(--green-soft);
+  }
+  .stat-card.gold-top { border-top-color: var(--gold); }
+  .stat-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+  .stat-value { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 500; color: var(--green-deep); line-height: 1; }
+  .stat-delta { font-size: 12px; color: var(--green-soft); margin-top: 4px; }
+  .stat-delta.down { color: #C0392B; }
+
+  /* ── Two-col grid ── */
+  .main-grid { display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start; }
+  @media (max-width: 800px) { .main-grid { grid-template-columns: 1fr; } }
+
+  /* ── Section cards ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+  }
+  .card-title { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--green-deep); }
+  .card-badge {
+    font-size: 10px; font-weight: 600; padding: 3px 9px;
+    border-radius: 20px; background: #EAF3EF; color: var(--green-mid);
+  }
+
+  /* ── Notices ── */
+  .notice-list { list-style: none; }
+  .notice-item {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 3px 1fr; gap: 14px; align-items: start;
+  }
+  .notice-item:last-child { border-bottom: none; }
+  .notice-bar { width: 3px; border-radius: 3px; align-self: stretch; }
+  .nb-green { background: var(--green-soft); }
+  .nb-gold  { background: var(--gold); }
+  .nb-red   { background: #C0392B; }
+  .notice-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+  .notice-title { font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 2px; }
+  .notice-meta { font-size: 12px; color: var(--text-muted); }
+
+  /* ── Quick links ── */
+  .links-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+  .link-tile {
+    background: var(--white);
+    padding: 16px;
+    text-decoration: none;
+    display: flex; flex-direction: column; gap: 4px;
+    transition: background 0.15s;
+  }
+  .link-tile:hover { background: #F0F7F3; }
+  .link-icon { font-size: 20px; margin-bottom: 4px; }
+  .link-name { font-size: 13px; font-weight: 500; color: var(--green-deep); }
+  .link-desc { font-size: 11px; color: var(--text-muted); }
+
+  /* ── Events ── */
+  .event-list { list-style: none; }
+  .event-item {
+    padding: 13px 18px;
+    display: flex; align-items: flex-start; gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-date-box {
+    width: 42px; flex-shrink: 0; text-align: center;
+    background: var(--green-deep); border-radius: var(--radius);
+    padding: 5px 0; color: var(--white);
+  }
+  .event-day { font-size: 18px; font-weight: 600; line-height: 1; }
+  .event-mon { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-light); }
+  .event-name { font-size: 13px; font-weight: 500; color: var(--text-main); }
+  .event-loc  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 3rem; padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-block">
+    <div class="logo-mark">JA</div>
+    <div class="logo-text">
+      <span class="logo-name">Jayant Agro-Organics Ltd.</span>
+      <span class="logo-sub">Internal Team Dashboard</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="header-date" id="hdate"></span>
+    <div class="user-chip">
+      <div class="avatar">YO</div>
+      <span class="user-name">Your Name</span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <span class="ticker-label">Updates</span>
+    <span class="ticker-text">
+      Q2 Organic Fertiliser shipment dispatched to North region &nbsp;·&nbsp;
+      New vendor onboarding form updated — check the HR portal &nbsp;·&nbsp;
+      All India Agri Expo 2026 registrations open — speak to Admin &nbsp;·&nbsp;
+      ISO audit scheduled for 14 July — departments to submit checklists by 5 July &nbsp;·&nbsp;
+      Q2 Organic Fertiliser shipment dispatched to North region &nbsp;·&nbsp;
+      New vendor onboarding form updated — check the HR portal &nbsp;·&nbsp;
+      All India Agri Expo 2026 registrations open — speak to Admin &nbsp;·&nbsp;
+      ISO audit scheduled for 14 July — departments to submit checklists by 5 July
+    </span>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Orders this month</div>
+      <div class="stat-value">348</div>
+      <div class="stat-delta">↑ 12% vs last month</div>
+    </div>
+    <div class="stat-card gold-top">
+      <div class="stat-label">Revenue (₹ Lakh)</div>
+      <div class="stat-value">24.6</div>
+      <div class="stat-delta">↑ 8% vs last month</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Active SKUs</div>
+      <div class="stat-value">91</div>
+      <div class="stat-delta">3 new this quarter</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Open support tickets</div>
+      <div class="stat-value">7</div>
+      <div class="stat-delta down">↑ 2 since last week</div>
+    </div>
+    <div class="stat-card gold-top">
+      <div class="stat-label">Team headcount</div>
+      <div class="stat-value">63</div>
+      <div class="stat-delta">2 new joiners this month</div>
+    </div>
+  </div>
+
+  <!-- Main grid -->
+  <div class="main-grid">
+
+    <!-- Left: Notices -->
+    <div>
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-head">
+          <span class="card-title">Notice board</span>
+          <span class="card-badge">6 active</span>
+        </div>
+        <ul class="notice-list">
+          <li class="notice-item">
+            <div class="notice-bar nb-red"></div>
+            <div>
+              <div class="notice-tag">Urgent · HR</div>
+              <div class="notice-title">Submit Leave Declarations by 30 June</div>
+              <div class="notice-meta">Posted by HR — 23 Jun 2026</div>
+            </div>
+          </li>
+          <li class="notice-item">
+            <div class="notice-bar nb-gold"></div>
+            <div>
+              <div class="notice-tag">Finance</div>
+              <div class="notice-title">Q2 expense claims deadline — 28 June</div>
+              <div class="notice-meta">Posted by Accounts — 20 Jun 2026</div>
+            </div>
+          </li>
+          <li class="notice-item">
+            <div class="notice-bar nb-green"></div>
+            <div>
+              <div class="notice-tag">Operations</div>
+              <div class="notice-title">New dispatch SOP now in effect for all warehouses</div>
+              <div class="notice-meta">Posted by Ops Team — 18 Jun 2026</div>
+            </div>
+          </li>
+          <li class="notice-item">
+            <div class="notice-bar nb-green"></div>
+            <div>
+              <div class="notice-tag">IT</div>
+              <div class="notice-title">Internal portal migrating to new hosting — no downtime expected</div>
+              <div class="notice-meta">Posted by IT — 17 Jun 2026</div>
+            </div>
+          </li>
+          <li class="notice-item">
+            <div class="notice-bar nb-gold"></div>
+            <div>
+              <div class="notice-tag">Management</div>
+              <div class="notice-title">All-hands meeting — 2 July at 10:30 AM, Conference Room B</div>
+              <div class="notice-meta">Posted by Admin — 15 Jun 2026</div>
+            </div>
+          </li>
+          <li class="notice-item">
+            <div class="notice-bar nb-green"></div>
+            <div>
+              <div class="notice-tag">Quality</div>
+              <div class="notice-title">Updated FSSAI compliance checklist shared on Google Drive</div>
+              <div class="notice-meta">Posted by QA — 10 Jun 2026</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Quick links -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Quick links</span>
+        </div>
+        <div class="links-grid">
+          <a href="#" class="link-tile">
+            <div class="link-icon">📋</div>
+            <div class="link-name">HR Portal</div>
+            <div class="link-desc">Leave, payslips, policies</div>
+          </a>
+          <a href="#" class="link-tile">
+            <div class="link-icon">📦</div>
+            <div class="link-name">Inventory System</div>
+            <div class="link-desc">Stock & dispatch</div>
+          </a>
+          <a href="#" class="link-tile">
+            <div class="link-icon">📊</div>
+            <div class="link-name">Sales Reports</div>
+            <div class="link-desc">Monthly & quarterly data</div>
+          </a>
+          <a href="#" class="link-tile">
+            <div class="link-icon">🗂️</div>
+            <div class="link-name">Document Store</div>
+            <div class="link-desc">SOPs, certificates, forms</div>
+          </a>
+          <a href="#" class="link-tile">
+            <div class="link-icon">🎫</div>
+            <div class="link-name">IT Support</div>
+            <div class="link-desc">Raise a ticket</div>
+          </a>
+          <a href="#" class="link-tile">
+            <div class="link-icon">📅</div>
+            <div class="link-name">Team Calendar</div>
+            <div class="link-desc">Meetings & events</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Events + Contacts -->
+    <div>
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-head">
+          <span class="card-title">Upcoming events</span>
+        </div>
+        <ul class="event-list">
+          <li class="event-item">
+            <div class="event-date-box"><div class="event-day">28</div><div class="event-mon">Jun</div></div>
+            <div>
+              <div class="event-name">Q2 Expense Claims Deadline</div>
+              <div class="event-loc">Submit to Accounts team</div>
+            </div>
+          </li>
+          <li class="event-item">
+            <div class="event-date-box"><div class="event-day">30</div><div class="event-mon">Jun</div></div>
+            <div>
+              <div class="event-name">Leave Declaration Deadline</div>
+              <div class="event-loc">HR Portal submission</div>
+            </div>
+          </li>
+          <li class="event-item">
+            <div class="event-date-box"><div class="event-day">02</div><div class="event-mon">Jul</div></div>
+            <div>
+              <div class="event-name">All-Hands Meeting</div>
+              <div class="event-loc">10:30 AM · Conference Room B</div>
+            </div>
+          </li>
+          <li class="event-item">
+            <div class="event-date-box"><div class="event-day">05</div><div class="event-mon">Jul</div></div>
+            <div>
+              <div class="event-name">ISO Audit Checklist Due</div>
+              <div class="event-loc">All departments</div>
+            </div>
+          </li>
+          <li class="event-item">
+            <div class="event-date-box"><div class="event-day">14</div><div class="event-mon">Jul</div></div>
+            <div>
+              <div class="event-name">ISO Internal Audit</div>
+              <div class="event-loc">HO — full day</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Key contacts</span>
+        </div>
+        <ul class="notice-list">
+          <li class="notice-item" style="grid-template-columns: 1fr;">
+            <div>
+              <div class="notice-tag">HR</div>
+              <div class="notice-title">Priya Sharma</div>
+              <div class="notice-meta">hr@jayant-agro.com · Ext. 201</div>
+            </div>
+          </li>
+          <li class="notice-item" style="grid-template-columns: 1fr;">
+            <div>
+              <div class="notice-tag">IT Support</div>
+              <div class="notice-title">Rahul Desai</div>
+              <div class="notice-meta">it@jayant-agro.com · Ext. 215</div>
+            </div>
+          </li>
+          <li class="notice-item" style="grid-template-columns: 1fr;">
+            <div>
+              <div class="notice-tag">Accounts</div>
+              <div class="notice-title">Meena Joshi</div>
+              <div class="notice-meta">accounts@jayant-agro.com · Ext. 208</div>
+            </div>
+          </li>
+          <li class="notice-item" style="grid-template-columns: 1fr; border-bottom: none;">
+            <div>
+              <div class="notice-tag">Admin</div>
+              <div class="notice-title">Suresh Patil</div>
+              <div class="notice-meta">admin@jayant-agro.com · Ext. 200</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /main-grid -->
+
+  <footer>
+    <span>Jayant Agro-Organics Ltd. · Internal use only</span>
+    <span id="ftime"></span>
+  </footer>
+
+</div>
+
+<script>
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    const d = new Date();
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('hdate').textContent = days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+    document.getElementById('ftime').textContent = 'Last refreshed ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  tick();
+  setInterval(tick, 60000);
+</script>
+</body>
+</html>
